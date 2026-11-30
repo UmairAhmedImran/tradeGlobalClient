@@ -100,17 +100,10 @@ export function ProductGrid({ limit }: { limit?: number }) {
 export function CTA() {
   return (
     <section className="cta-section">
-      <div className="cta-globe">
-        <Icon name="globe" size={190} />
-      </div>
       <div className="container cta-inner">
         <div>
           <span className="eyebrow">Partner with us</span>
-          <h2>
-            Building commercial relationships
-            <br />
-            across borders.
-          </h2>
+          <h2>Building commercial relationships across borders.</h2>
           <p>
             Seeking international representation, new export markets, procurement opportunities or
             cross-border partnerships? We welcome your inquiry.
