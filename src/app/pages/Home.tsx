@@ -183,45 +183,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section map-section">
-        <div className="container map-layout">
-          <div>
-            <SectionHead
-              eyebrow="Global presence"
-              title="Strengthening international commercial connectivity."
-              text="Our target-market strategy places emphasis on intra-OIC trade, regional economic integration and cross-border cooperation."
-            />
-            <div className="region-list">
-              {[
-                "Pakistan",
-                "Middle East & GCC",
-                "Central Asia",
-                "Türkiye",
-                "Southeast Asia",
-                "Africa",
-              ].map((r, i) => (
-                <span key={r}>
-                  <b>0{i + 1}</b>
-                  {r}
-                </span>
-              ))}
-            </div>
-            <p className="placeholder-note">
-              These are target markets and development priorities, not a claim of existing
-              operational presence.
-            </p>
-          </div>
-          <div className="world-map" aria-label="Stylized global market map">
-            <div className="map-orbit" />
-            <Icon name="globe" size={360} />
-            <i className="pin p1" />
-            <i className="pin p2" />
-            <i className="pin p3" />
-            <i className="pin p4" />
-          </div>
-        </div>
-      </section>
-
       <section className="section process-section">
         <div className="container">
           <SectionHead
