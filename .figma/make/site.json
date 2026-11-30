@@ -1,0 +1,10 @@
+{
+  "description": "Connects international buyers, suppliers, and distributors with import, export, sourcing, and trade services through product discovery and business inquiry forms.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
