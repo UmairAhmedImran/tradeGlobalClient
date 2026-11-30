@@ -10,7 +10,6 @@ const nav = [
   ["/about", "About Us"],
   ["/services", "Business Divisions"],
   ["/products", "General Trading"],
-  ["/markets", "Global Markets"],
   ["/contact", "Contact"],
 ];
 
