@@ -132,6 +132,12 @@
 .btn:hover {
   transform: translateY(-2px);
 }
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
 .btn-primary {
   background: var(--accent);
   color: white;
@@ -1106,6 +1112,19 @@
   margin: 0 0 12px;
   color: #a63f3f;
   font-size: 12px;
+}
+.form-error a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.honey-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 .form-success {
   min-height: 380px;

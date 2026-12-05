@@ -2,7 +2,21 @@ import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { waUrl } from "../site";
 
-type Status = "idle" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error";
+
+const INQUIRY_EMAIL = "info@tsglobaltrade.com";
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
+
+type InquiryField = [label: string, value: string];
+
+function getField(data: FormData, name: string) {
+  return String(data.get(name) ?? "").trim();
+}
+
+function mailtoHref(fields: InquiryField[], subject: string) {
+  const body = fields.map(([label, value]) => `${label}: ${value}`).join("\n");
+  return `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 function Field({
   label,
@@ -30,29 +44,103 @@ function Field({
   );
 }
 
-function useDemoSubmit() {
+function useInquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [error, setError] = useState("");
+  const [fallbackHref, setFallbackHref] = useState(
+    `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent("Trade inquiry")}`,
+  );
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!event.currentTarget.checkValidity()) return setStatus("error");
-    setStatus("success");
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+
+    if (!form.checkValidity()) {
+      setStatus("error");
+      setError("Please complete all required fields before submitting.");
+      return;
+    }
+
+    const data = new FormData(form);
+    const email = getField(data, "email");
+    const type = getField(data, "type");
+    const product = getField(data, "product");
+    const quantity = getField(data, "quantity");
+    const unit = getField(data, "unit");
+
+    const fields = (
+      [
+        ["Full name", getField(data, "name")],
+        ["Company name", getField(data, "company")],
+        ["Email address", email],
+        ["WhatsApp / phone", getField(data, "phone")],
+        ["Inquiry type", type],
+        ["Product / commodity", product],
+        ["Required quantity", [quantity, unit].filter(Boolean).join(" ")],
+        ["Country of origin", getField(data, "origin")],
+        ["Destination country", getField(data, "destination")],
+        ["Submitted from", getField(data, "source")],
+        ["Additional requirements", getField(data, "message")],
+      ] as InquiryField[]
+    ).filter(([, value]) => value);
+
+    const subject = `New trade inquiry — ${type}: ${product}`;
+    const payload: Record<string, string> = {
+      _subject: subject,
+      _template: "table",
+      _captcha: "false",
+      _honey: getField(data, "_honey"),
+    };
+
+    for (const [label, value] of fields) payload[label] = value;
+    if (email) payload._replyto = email;
+
+    setFallbackHref(mailtoHref(fields, subject));
+    setError("");
+    setStatus("sending");
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json().catch(() => null)) as { success?: string } | null;
+
+      if (!response.ok || String(result?.success) === "false") {
+        throw new Error("Submission failed");
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setError("We couldn’t send your inquiry right now. Please try again or email us directly.");
+    }
   };
-  return { status, setStatus, submit };
+
+  return { status, error, fallbackHref, submit };
 }
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
-  const { status, submit } = useDemoSubmit();
+export function ContactForm({
+  compact = false,
+  source,
+}: {
+  compact?: boolean;
+  source?: string;
+}) {
+  const { status, error, fallbackHref, submit } = useInquiryForm();
+  const submittedFrom = source ?? (compact ? "Website inquiry popup" : "Contact page");
   if (status === "success")
     return (
       <div className="form-success">
         <span>
           <Icon name="check" />
         </span>
-        <h3>Inquiry received</h3>
+        <h3>Inquiry sent</h3>
         <p>
-          Thank you for sharing your requirements. Continue on WhatsApp for direct commercial
-          follow-up with TS Global Trade.
+          Thank you for sharing your requirements. Our team will review your inquiry and respond
+          shortly. For urgent matters, continue on WhatsApp.
         </p>
         <a href={waUrl()} target="_blank" rel="noreferrer" className="btn btn-primary">
           Continue on WhatsApp
@@ -61,6 +149,15 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     );
   return (
     <form className={`inquiry-form ${compact ? "inquiry-form--compact" : ""}`} onSubmit={submit}>
+      <input type="hidden" name="source" value={submittedFrom} />
+      <input
+        type="text"
+        name="_honey"
+        className="honey-field"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div className="form-grid">
         <Field label="Full name" name="name" required placeholder="Your full name" />
         {!compact && (
@@ -126,10 +223,18 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         />
       </Field>
       {status === "error" && (
-        <p className="form-error">Please complete all required fields before submitting.</p>
+        <p className="form-error">
+          {error} <a href={fallbackHref}>Email us directly</a>
+        </p>
       )}
-      <button className="btn btn-primary btn-large" type="submit">
-        Submit inquiry <Icon name="arrow" size={18} />
+      <button className="btn btn-primary btn-large" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? (
+          "Sending…"
+        ) : (
+          <>
+            Submit inquiry <Icon name="arrow" size={18} />
+          </>
+        )}
       </button>
       <p className="form-note">
         By submitting, you agree to be contacted about this business inquiry.

@@ -392,7 +392,7 @@ export function Contact() {
                   <strong>{site.phoneDisplay}</strong>
                 </div>
               </a>
-              <div>
+              <a href={`mailto:${site.email}`}>
                 <span>
                   <Icon name="mail" />
                 </span>
@@ -400,7 +400,7 @@ export function Contact() {
                   <small>Email</small>
                   <strong>{site.email}</strong>
                 </div>
-              </div>
+              </a>
               <div>
                 <span>
                   <Icon name="pin" />

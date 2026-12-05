@@ -4,7 +4,7 @@ export const site = {
   shortName: "TS",
   tagline: "INDENTING | EXPORT | IMPORT",
   motto: "Connecting Markets. Facilitating Trade. Creating Opportunities.",
-  email: "Official business email",
+  email: "info@tsglobaltrade.com",
   phoneDisplay: "+92 330 8679366",
   whatsappNumber: "923308679366",
   address:
