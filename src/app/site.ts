@@ -7,6 +7,15 @@ export const site = {
   email: "info@tsglobaltrade.com",
 };
 
+// Contact form delivery (choose one):
+// 1) Web3Forms: set endpoint to "https://api.web3forms.com/submit" and paste your access key.
+// 2) Formspree: set endpoint to "https://formspree.io/f/YOUR_FORM_ID" and leave accessKey empty.
+// 3) Basin: set endpoint to your Basin endpoint URL and leave accessKey empty.
+export const formConfig = {
+  endpoint: "https://api.web3forms.com/submit",
+  accessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+};
+
 export const services = [
   {
     icon: "inbound",

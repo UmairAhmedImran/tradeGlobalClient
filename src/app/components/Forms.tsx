@@ -1,11 +1,12 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
+import { formConfig, site } from "../site";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const INQUIRY_EMAIL = "info@tsglobaltrade.com";
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
+const INQUIRY_EMAIL = site.email;
+const FORM_ENDPOINT = formConfig.endpoint;
 
 type InquiryField = [label: string, value: string];
 
@@ -86,11 +87,17 @@ function useInquiryForm() {
 
     const subject = `New trade inquiry — ${type}: ${product}`;
     const payload: Record<string, string> = {
+      subject,
+      from_name: getField(data, "name") || site.name,
       _subject: subject,
       _template: "table",
       _captcha: "false",
       _honey: getField(data, "_honey"),
     };
+
+    if (formConfig.accessKey && formConfig.accessKey !== "bd155b45-641a-4d53-b1bb-1369802cb949") {
+      payload.access_key = formConfig.accessKey;
+    }
 
     for (const [label, value] of fields) payload[label] = value;
     if (email) payload._replyto = email;
@@ -105,9 +112,18 @@ function useInquiryForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json().catch(() => null)) as { success?: string } | null;
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean | string; ok?: boolean }
+        | null;
 
-      if (!response.ok || String(result?.success) === "false") {
+      const ok =
+        response.ok &&
+        (result == null ||
+          result.success === true ||
+          result.success === "true" ||
+          result.ok === true);
+
+      if (!ok) {
         throw new Error("Submission failed");
       }
 
