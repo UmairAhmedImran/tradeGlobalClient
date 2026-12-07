@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { ContactForm } from "../components/Forms";
 import { Icon } from "../components/Icon";
-import { OfficeLocation } from "../components/OfficeLocation";
 import { CTA, PageHero, SectionHead } from "../components/Sections";
-import { products, site, waUrl } from "../site";
+import { products, site } from "../site";
+import { useI18n } from "../i18n";
 
 const values = [
   "Commercial Integrity",
@@ -39,7 +39,7 @@ const divisions = [
     subtitle: "Expanding market access beyond borders",
     image:
       "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=85",
-    text: "Our export division focuses on international market development, export promotion and connecting Pakistani manufacturers and suppliers with overseas buyers, with particular emphasis on OIC member states and wider global markets.",
+    text: "Our export division focuses on international market development, export promotion and connecting manufacturers and suppliers with overseas buyers across global markets.",
     scope: [
       "International buyer and export-market development",
       "Product and manufacturer sourcing",
@@ -55,7 +55,7 @@ const divisions = [
     subtitle: "Global procurement for domestic market requirements",
     image:
       "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=85",
-    text: "Our import division identifies international procurement opportunities and facilitates the sourcing of products, materials and commercial goods for Pakistani businesses, industrial enterprises, distributors and institutional buyers.",
+    text: "Our import division identifies international procurement opportunities and facilitates the sourcing of products, materials and commercial goods for businesses, industrial enterprises, distributors and institutional buyers.",
     scope: [
       "International procurement and supplier identification",
       "Industrial and commercial product sourcing",
@@ -84,34 +84,29 @@ const divisions = [
 ];
 
 export function About() {
+  const { t } = useI18n();
   return (
     <>
       <PageHero
-        eyebrow="About us"
-        title="Bridging businesses across borders."
-        text="A commercially driven enterprise focused on international indenting, trade intermediation, general trading, export development and global procurement."
+        eyebrow={t("About us")}
+        title={t("Bridging businesses across borders.")}
+        text={t("A commercially driven enterprise focused on international indenting, trade intermediation, general trading, export development and global procurement.")}
       />
       <section className="section">
         <div className="container editorial-grid">
           <div>
-            <span className="eyebrow">Our company</span>
-            <h2>Operating from Pakistan with an international outlook.</h2>
+            <span className="eyebrow">{t("Our company")}</span>
+            <h2>{t("An international commercial outlook.")}</h2>
           </div>
           <div>
             <p className="lead">
-              TS Global Trade serves as a commercial bridge between manufacturers, exporters,
-              importers, distributors, wholesalers and institutional buyers.
+              {t("TS Global Trade serves as a commercial bridge between manufacturers, exporters, importers, distributors, wholesalers and institutional buyers.")}
             </p>
             <p>
-              Our framework extends beyond conventional bilateral trade. We pursue opportunities in
-              multilateral commerce, third-country trade facilitation and international commercial
-              representation, enabling suppliers and buyers in different countries to establish
-              direct commercial relationships.
+              {t("Our framework extends beyond conventional bilateral trade. We pursue opportunities in multilateral commerce, third-country trade facilitation and international commercial representation, enabling suppliers and buyers in different countries to establish direct commercial relationships.")}
             </p>
             <p>
-              Our strategic focus includes Pakistan, the Middle East, Central Asia, Southeast Asia,
-              Africa and the wider marketplace, with particular emphasis on strengthening intra-OIC
-              trade and commercial cooperation.
+              {t("Our strategic focus includes Southeast Asia, the Middle East, Central Asia, Africa, Pakistan and the wider marketplace, with particular emphasis on strengthening international trade and commercial cooperation.")}
             </p>
           </div>
         </div>
@@ -126,27 +121,24 @@ export function About() {
           </div>
           <div>
             <SectionHead
-              eyebrow="Purpose & direction"
-              title="Sustainable value through global commerce."
+              eyebrow={t("Purpose & direction")}
+              title={t("Sustainable value through global commerce.")}
             />
             <div className="value-block">
               <span>01</span>
               <div>
-                <h3>Our vision</h3>
+                <h3>{t("Our vision")}</h3>
                 <p>
-                  To become a trusted international trade intermediary and general trading
-                  enterprise, strengthening sustainable economic relationships across global
-                  markets, particularly OIC member states.
+                  {t("To become a trusted international trade intermediary and general trading enterprise, strengthening sustainable economic relationships across global markets.")}
                 </p>
               </div>
             </div>
             <div className="value-block">
               <span>02</span>
               <div>
-                <h3>Our mission</h3>
+                <h3>{t("Our mission")}</h3>
                 <p>
-                  To facilitate international commerce through strategic sourcing, commercial
-                  representation, market development and transparent business practices.
+                  {t("To facilitate international commerce through strategic sourcing, commercial representation, market development and transparent business practices.")}
                 </p>
               </div>
             </div>
@@ -155,12 +147,12 @@ export function About() {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead center eyebrow="Core values" title="Principles behind every relationship." />
+          <SectionHead center eyebrow={t("Core values")} title={t("Principles behind every relationship.")} />
           <div className="core-grid core-grid--values">
             {values.map((title, index) => (
               <article key={title}>
                 <span>0{index + 1}</span>
-                <h3>{title}</h3>
+                <h3>{t(title)}</h3>
               </article>
             ))}
           </div>
@@ -172,19 +164,20 @@ export function About() {
 }
 
 export function Services() {
+  const { t } = useI18n();
   return (
     <>
       <PageHero
-        eyebrow="Business divisions"
-        title="Indenting-led. Internationally focused."
-        text="Structured commercial services connecting manufacturers, suppliers, buyers and markets across borders."
+        eyebrow={t("Business divisions")}
+        title={t("Indenting-led. Internationally focused.")}
+        text={t("Structured commercial services connecting manufacturers, suppliers, buyers and markets across borders.")}
       />
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Our business"
-            title="Four divisions. One commercial purpose."
-            text="We identify opportunities, align requirements and coordinate commercially viable relationships between relevant trading parties."
+            eyebrow={t("Our business")}
+            title={t("Four divisions. One commercial purpose.")}
+            text={t("We identify opportunities, align requirements and coordinate commercially viable relationships between relevant trading parties.")}
           />
           <div className="service-detail-list">
             {divisions.map((division, index) => (
@@ -197,18 +190,18 @@ export function Services() {
                   <div className="icon-box">
                     <Icon name={division.icon} />
                   </div>
-                  <span className="service-kicker">{division.subtitle}</span>
-                  <h2>{division.title}</h2>
-                  <p>{division.text}</p>
+                  <span className="service-kicker">{t(division.subtitle)}</span>
+                  <h2>{t(division.title)}</h2>
+                  <p>{t(division.text)}</p>
                   <ul>
                     {division.scope.map((item) => (
                       <li key={item}>
-                        <Icon name="check" size={17} /> {item}
+                        <Icon name="check" size={17} /> {t(item)}
                       </li>
                     ))}
                   </ul>
                   <Link className="btn btn-primary" to="/contact">
-                    Discuss this division <Icon name="arrow" size={17} />
+                    {t("Discuss this division")} <Icon name="arrow" size={17} />
                   </Link>
                 </div>
               </article>
@@ -220,32 +213,28 @@ export function Services() {
         <div className="container">
           <SectionHead
             center
-            eyebrow="Who we work with"
-            title="Aligned opportunities for suppliers and buyers."
+            eyebrow={t("Who we work with")}
+            title={t("Aligned opportunities for suppliers and buyers.")}
           />
           <div className="partner-panels">
             <article>
-              <span>For manufacturers & suppliers</span>
-              <h3>Market access and commercial representation</h3>
+              <span>{t("For manufacturers & suppliers")}</span>
+              <h3>{t("Market access and commercial representation")}</h3>
               <p>
-                We welcome international manufacturers and export-oriented enterprises seeking
-                prospective buyers, distribution opportunities and representation in Pakistan and
-                other viable markets.
+                {t("We welcome international manufacturers and export-oriented enterprises seeking prospective buyers, distribution opportunities and representation in viable international markets.")}
               </p>
               <Link className="text-link" to="/contact">
-                Explore representation <Icon name="arrow" size={17} />
+                {t("Explore representation")} <Icon name="arrow" size={17} />
               </Link>
             </article>
             <article>
-              <span>For domestic & international buyers</span>
-              <h3>Supplier identification and procurement support</h3>
+              <span>{t("For domestic & international buyers")}</span>
+              <h3>{t("Supplier identification and procurement support")}</h3>
               <p>
-                We assist importers, distributors, wholesalers, industrial enterprises and
-                institutional buyers in identifying suitable suppliers and coordinating sourcing
-                requirements.
+                {t("We assist importers, distributors, wholesalers, industrial enterprises and institutional buyers in identifying suitable suppliers and coordinating sourcing requirements.")}
               </p>
               <Link className="text-link" to="/contact">
-                Submit a sourcing inquiry <Icon name="arrow" size={17} />
+                {t("Submit a sourcing inquiry")} <Icon name="arrow" size={17} />
               </Link>
             </article>
           </div>
@@ -254,15 +243,13 @@ export function Services() {
       <section className="section third-country">
         <div className="container editorial-grid">
           <div>
-            <span className="eyebrow">Third-country trade</span>
-            <h2>Commercial relationships beyond bilateral routes.</h2>
+            <span className="eyebrow">{t("Third-country trade")}</span>
+            <h2>{t("Commercial relationships beyond bilateral routes.")}</h2>
           </div>
           <div>
-            <p className="lead">Our scope is not restricted to transactions involving Pakistan.</p>
+            <p className="lead">{t("Our scope is not restricted to any single country.")}</p>
             <p>
-              We seek to facilitate direct commercial arrangements between suppliers and buyers in
-              different international markets without requiring goods to physically transit through
-              Pakistan, subject to applicable regulations and contractual arrangements.
+              {t("We seek to facilitate direct commercial arrangements between suppliers and buyers in different international markets without requiring goods to physically transit through any single intermediary country, subject to applicable regulations and contractual arrangements.")}
             </p>
           </div>
         </div>
@@ -273,18 +260,26 @@ export function Services() {
 }
 
 export function Products() {
+  const { t } = useI18n();
   const [filter, setFilter] = useState("All");
   const filters = [
     "All",
+    "Textile",
+    "Leather",
+    "Food",
+    "Fashion",
     "Industrial",
-    "Machinery",
-    "Automotive",
-    "Agricultural",
-    "Materials",
-    "Textiles",
+    "Pharmaceutical",
+    "Sports",
+    "General",
   ];
   const shown =
-    filter === "All" ? products : products.filter((product) => product.title.includes(filter));
+    filter === "All"
+      ? products
+      : products.filter((product) => {
+          if (filter === "Food") return /Food|Meat|Poultry|Agricultural/i.test(product.title);
+          return product.title.toLowerCase().includes(filter.toLowerCase());
+        });
   const framework = [
     "Incoterms® and Requests for Quotation",
     "Proforma Invoices and Purchase Orders",
@@ -298,25 +293,25 @@ export function Products() {
   return (
     <>
       <PageHero
-        eyebrow="General trading"
-        title="Diversified trading across industries."
-        text="A market-led approach to domestic and international sourcing, wholesale trade, commercial supply and procurement facilitation."
+        eyebrow={t("General trading")}
+        title={t("Diversified trading across industries.")}
+        text={t("A market-led approach to domestic and international sourcing, wholesale trade, commercial supply and procurement facilitation.")}
       />
       <section className="section">
         <div className="container">
           <SectionHead
-            eyebrow="Potential areas of trade"
-            title="Opportunity driven, not category limited."
-            text="Activities are guided by demand, supplier capability, commercial feasibility and applicable authorizations."
+            eyebrow={t("Potential areas of trade")}
+            title={t("Opportunity driven, not category limited.")}
+            text={t("Activities are guided by demand, supplier capability, commercial feasibility and applicable authorizations.")}
           />
-          <div className="filter-row" role="group" aria-label="Trade category filters">
+          <div className="filter-row" role="group" aria-label={t("Trade category filters")}>
             {filters.map((item) => (
               <button
                 className={filter === item ? "active" : ""}
                 onClick={() => setFilter(item)}
                 key={item}
               >
-                {item}
+                {t(item)}
               </button>
             ))}
           </div>
@@ -326,10 +321,10 @@ export function Products() {
                 <img src={product.image} alt="" />
                 <div className="product-shade" />
                 <div className="product-copy">
-                  <span>{product.tag}</span>
-                  <h3>{product.title}</h3>
+                  <span>{t(product.tag)}</span>
+                  <h3>{t(product.title)}</h3>
                   <Link to="/contact">
-                    Explore an opportunity <Icon name="arrow" size={16} />
+                    {t("Explore an opportunity")} <Icon name="arrow" size={16} />
                   </Link>
                 </div>
               </article>
@@ -338,8 +333,7 @@ export function Products() {
           <div className="product-disclaimer">
             <Icon name="shield" />
             <p>
-              Product availability and trading activities are subject to commercial feasibility,
-              applicable regulations and required authorizations.
+              {t("Product availability and trading activities are subject to commercial feasibility, applicable regulations and required authorizations.")}
             </p>
           </div>
         </div>
@@ -347,15 +341,15 @@ export function Products() {
       <section className="section section--soft">
         <div className="container">
           <SectionHead
-            eyebrow="Trade & commercial framework"
-            title="Structured. Transparent. Commercially focused."
-            text="Transaction responsibilities, payment arrangements, delivery terms and documentation are determined through mutually agreed commercial arrangements."
+            eyebrow={t("Trade & commercial framework")}
+            title={t("Structured. Transparent. Commercially focused.")}
+            text={t("Transaction responsibilities, payment arrangements, delivery terms and documentation are determined through mutually agreed commercial arrangements.")}
           />
           <div className="framework-grid">
             {framework.map((item, index) => (
               <div key={item}>
                 <span>0{index + 1}</span>
-                <p>{item}</p>
+                <p>{t(item)}</p>
               </div>
             ))}
           </div>
@@ -367,76 +361,59 @@ export function Products() {
 }
 
 export function Contact() {
+  const { t } = useI18n();
   return (
     <>
       <PageHero
-        eyebrow="Contact us"
-        title="Let’s connect across borders."
-        text="Contact TS Global Trade for indenting, general trading, export, import, procurement and commercial partnership inquiries."
+        eyebrow={t("Contact us")}
+        title={t("Let’s connect across borders.")}
+        text={t("Contact TS Global Trade for indenting, general trading, export, import, procurement and commercial partnership inquiries.")}
       />
       <section className="section">
         <div className="container contact-layout">
           <aside>
             <SectionHead
-              eyebrow="Start a conversation"
-              title="Tell us about your commercial requirement."
-              text="Manufacturers, exporters, importers, distributors, institutional buyers, OEMs and international trading houses are welcome."
+              eyebrow={t("Start a conversation")}
+              title={t("Tell us about your commercial requirement.")}
+              text={t("Manufacturers, exporters, importers, distributors, institutional buyers, OEMs and international trading houses are welcome.")}
             />
             <div className="contact-list">
-              <a href={waUrl()} target="_blank" rel="noreferrer">
-                <span>
-                  <Icon name="phone" />
-                </span>
-                <div>
-                  <small>Business WhatsApp</small>
-                  <strong>{site.phoneDisplay}</strong>
-                </div>
-              </a>
               <a href={`mailto:${site.email}`}>
                 <span>
                   <Icon name="mail" />
                 </span>
                 <div>
-                  <small>Email</small>
+                  <small>{t("Official email")}</small>
                   <strong>{site.email}</strong>
                 </div>
               </a>
-              <div>
-                <span>
-                  <Icon name="pin" />
-                </span>
-                <div>
-                  <small>Head office</small>
-                  <strong>{site.address}</strong>
-                </div>
-              </div>
             </div>
             <div className="response-note">
-              <span>Commercial process</span>
-              <p>Requirement review → Sourcing / representation → Commercial coordination</p>
+              <span>{t("Commercial process")}</span>
+              <p>{t("Requirement review → Sourcing / representation → Commercial coordination")}</p>
             </div>
           </aside>
           <div className="form-panel">
-            <h2>Business inquiry form</h2>
-            <p>Share the product, quantity, origin, destination and commercial requirement.</p>
+            <h2>{t("Business inquiry form")}</h2>
+            <p>{t("Share the product, quantity, origin, destination and commercial requirement.")}</p>
             <ContactForm />
           </div>
         </div>
       </section>
-      <OfficeLocation />
       <CTA />
     </>
   );
 }
 
 export function NotFound() {
+  const { t } = useI18n();
   return (
     <section className="not-found">
-      <span className="eyebrow">404 · Route not found</span>
-      <h1>This trade route doesn’t exist.</h1>
-      <p>Return to our homepage or start a business inquiry.</p>
+      <span className="eyebrow">{t("404 · Route not found")}</span>
+      <h1>{t("This trade route doesn’t exist.")}</h1>
+      <p>{t("Return to our homepage or start a business inquiry.")}</p>
       <Link className="btn btn-primary btn-large" to="/">
-        Return home <Icon name="arrow" size={18} />
+        {t("Return home")} <Icon name="arrow" size={18} />
       </Link>
     </section>
   );

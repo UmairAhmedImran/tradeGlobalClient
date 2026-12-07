@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Icon } from "./Icon";
-import { site, waUrl } from "../site";
+import { site } from "../site";
 import { InquiryModal } from "./Forms";
 import { BrandLoader, ScrollExperience } from "./Experience";
+import { languages, useI18n } from "../i18n";
 
 const nav = [
   ["/", "Home"],
@@ -11,9 +12,10 @@ const nav = [
   ["/services", "Business Divisions"],
   ["/products", "General Trading"],
   ["/contact", "Contact"],
-];
+] as const;
 
 function Brand({ light = false }: { light?: boolean }) {
+  const { t } = useI18n();
   return (
     <Link
       to="/"
@@ -22,11 +24,27 @@ function Brand({ light = false }: { light?: boolean }) {
     >
       <img className="brand-mark" src="/images/ts-logo-mark.png" alt="" />
       <span className="brand-words">
-        <strong>GLOBAL</strong>
+        <strong>TS GLOBAL</strong>
         <b>TRADE</b>
-        <small>{site.tagline}</small>
+        <small>{t(site.tagline)}</small>
       </span>
     </Link>
+  );
+}
+
+function LanguagePicker() {
+  const { lang, setLang, t } = useI18n();
+  return (
+    <label className="lang-picker" aria-label={t("Language")}>
+      <Icon name="globe" size={16} />
+      <select value={lang} onChange={(e) => setLang(e.target.value as typeof lang)}>
+        {languages.map((l) => (
+          <option key={l.code} value={l.code}>
+            {l.native}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -34,6 +52,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { t } = useI18n();
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
@@ -50,25 +69,23 @@ function Header() {
         <button
           className="menu-button"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
+          aria-label={t("Toggle navigation")}
           aria-expanded={open}
         >
           <Icon name={open ? "close" : "menu"} />
         </button>
-        <nav className={`nav ${open ? "nav--open" : ""}`} aria-label="Main navigation">
+        <nav className={`nav ${open ? "nav--open" : ""}`} aria-label={t("Main navigation")}>
           <div className="nav-links">
             {nav.map(([to, label]) => (
               <NavLink key={to} to={to} end={to === "/"}>
-                {label}
+                {t(label)}
               </NavLink>
             ))}
           </div>
           <div className="nav-actions">
-            <a className="btn btn-quiet" href={waUrl()} target="_blank" rel="noreferrer">
-              WhatsApp Us
-            </a>
+            <LanguagePicker />
             <Link className="btn btn-primary" to="/contact">
-              Request a Quote <Icon name="arrow" size={17} />
+              {t("Request a Quote")} <Icon name="arrow" size={17} />
             </Link>
           </div>
         </nav>
@@ -78,49 +95,37 @@ function Header() {
 }
 
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <Brand light />
           <p>
-            An international indenting, general trading and cross-border sourcing enterprise
-            headquartered in Karachi, Pakistan.
+            {t(
+              "An international indenting, general trading and cross-border sourcing enterprise connecting businesses across global markets.",
+            )}
           </p>
-          <a className="footer-wa" href={waUrl()} target="_blank" rel="noreferrer">
-            <Icon name="phone" size={18} /> Start a WhatsApp conversation
-          </a>
         </div>
         <div>
-          <h3>Company</h3>
+          <h3>{t("Company")}</h3>
           {nav.slice(1).map(([to, label]) => (
             <Link key={to} to={to}>
-              {label}
+              {t(label)}
             </Link>
           ))}
         </div>
         <div>
-          <h3>Capabilities</h3>
-          <Link to="/services">International indenting</Link>
-          <Link to="/services">Export development</Link>
-          <Link to="/services">Import & procurement</Link>
-          <Link to="/products">General trading</Link>
+          <h3>{t("Capabilities")}</h3>
+          <Link to="/services">{t("International indenting")}</Link>
+          <Link to="/services">{t("Export development")}</Link>
+          <Link to="/services">{t("Import & procurement")}</Link>
+          <Link to="/products">{t("General trading")}</Link>
         </div>
         <div>
-          <h3>Contact</h3>
-          <p>{site.email}</p>
-          <p>{site.phoneDisplay}</p>
-          <p>{site.address}</p>
-          <a href={site.mapsUrl} target="_blank" rel="noreferrer">
-            View office location
-          </a>
+          <h3>{t("Contact")}</h3>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
-      </div>
-      <div className="container footer-bottom">
-        <span>
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
-        </span>
-        <span>{site.tagline}</span>
       </div>
     </footer>
   );
@@ -140,16 +145,6 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <a
-        className="floating-wa"
-        href={waUrl()}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with us on WhatsApp"
-      >
-        <Icon name="phone" size={25} />
-        <span>WhatsApp</span>
-      </a>
       <InquiryModal />
     </>
   );

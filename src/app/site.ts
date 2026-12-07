@@ -2,19 +2,9 @@ export const site = {
   name: "TS GLOBAL TRADE",
   displayName: "GLOBAL TRADE",
   shortName: "TS",
-  tagline: "INDENTING | EXPORT | IMPORT",
+  tagline: "YOUR GATEWAY TO GLOBAL TRADE",
   motto: "Connecting Markets. Facilitating Trade. Creating Opportunities.",
   email: "info@tsglobaltrade.com",
-  phoneDisplay: "+92 330 8679366",
-  whatsappNumber: "923308679366",
-  address:
-    "Office No. 2, Plot No. 147-N, Muslim Commercial, Street No. 1, DHA Phase VI, Karachi, Pakistan.",
-  city: "Karachi, Pakistan",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Office+No.+2+Plot+No.+147-N+Muslim+Commercial+Street+No.+1+DHA+Phase+VI+Karachi+Pakistan",
-  mapEmbed:
-    "https://www.google.com/maps?q=Office+No.+2,+Plot+No.+147-N,+Muslim+Commercial,+Street+No.+1,+DHA+Phase+VI,+Karachi,+Pakistan&output=embed",
-  whatsappMessage: "Hello TS Global Trade, I would like to discuss an international trade inquiry.",
 };
 
 export const services = [
@@ -26,12 +16,12 @@ export const services = [
   {
     icon: "outbound",
     title: "Export Development",
-    text: "Connecting Pakistani manufacturers and suppliers with overseas buyers and international market opportunities.",
+    text: "Connecting manufacturers and suppliers with overseas buyers and international market opportunities.",
   },
   {
     icon: "search",
     title: "Import & Procurement",
-    text: "International procurement and overseas supplier identification for Pakistani businesses and institutional buyers.",
+    text: "International procurement and overseas supplier identification for businesses and institutional buyers.",
   },
   {
     icon: "globe",
@@ -52,42 +42,59 @@ export const services = [
 
 export const products = [
   {
-    title: "Industrial Products & Supplies",
-    tag: "Industrial trade",
+    title: "Textile Goods & Products",
+    tag: "Textiles",
     image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    title: "Machinery & Equipment",
-    tag: "Engineering",
+    title: "Leather Goods",
+    tag: "Leather",
+    image:
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    title: "Meat & Poultry Products",
+    tag: "Food products",
+    image:
+      "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    title: "Fashion Accessories",
+    tag: "Fashion",
+    image:
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    title: "Food & Agricultural Products",
+    tag: "Agriculture",
+    image:
+      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    title: "Industrial Products & Supplies",
+    tag: "Industrial",
     image:
       "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    title: "Automotive Components",
-    tag: "Mobility",
+    title: "Pharmaceutical & Surgical Consumables",
+    tag: "Healthcare",
     image:
-      "https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    title: "Agricultural & Food Products",
-    tag: "Commodities",
+    title: "Sports Accessories & Protective Gear",
+    tag: "Sports",
     image:
-      "https://images.unsplash.com/photo-1539136788836-5699e78bfc75?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    title: "Raw Materials & Chemicals",
-    tag: "Industrial inputs",
+    title: "General Trade",
+    tag: "Diversified trade",
     image:
-      "https://images.unsplash.com/photo-1513828646384-e4d8ec30d2bb?auto=format&fit=crop&w=1000&q=80",
-  },
-  {
-    title: "Textiles & Packaging",
-    tag: "Commercial goods",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=80",
   },
 ];
 
-export const waUrl = (message = site.whatsappMessage) =>
-  `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const languages = ["English", "Arabic", "French", "Russian", "Turkish", "Chinese"];

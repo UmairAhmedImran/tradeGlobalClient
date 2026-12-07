@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "./Icon";
-import { waUrl } from "../site";
+import { useI18n } from "../i18n";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -73,7 +73,7 @@ function useInquiryForm() {
         ["Full name", getField(data, "name")],
         ["Company name", getField(data, "company")],
         ["Email address", email],
-        ["WhatsApp / phone", getField(data, "phone")],
+        ["Phone number", getField(data, "phone")],
         ["Inquiry type", type],
         ["Product / commodity", product],
         ["Required quantity", [quantity, unit].filter(Boolean).join(" ")],
@@ -129,6 +129,7 @@ export function ContactForm({
   compact?: boolean;
   source?: string;
 }) {
+  const { t } = useI18n();
   const { status, error, fallbackHref, submit } = useInquiryForm();
   const submittedFrom = source ?? (compact ? "Website inquiry popup" : "Contact page");
   if (status === "success")
@@ -137,13 +138,12 @@ export function ContactForm({
         <span>
           <Icon name="check" />
         </span>
-        <h3>Inquiry sent</h3>
+        <h3>{t("Inquiry sent")}</h3>
         <p>
-          Thank you for sharing your requirements. Our team will review your inquiry and respond
-          shortly. For urgent matters, continue on WhatsApp.
+          {t("Thank you for sharing your requirements. Our team will review your inquiry and respond shortly by email.")}
         </p>
-        <a href={waUrl()} target="_blank" rel="noreferrer" className="btn btn-primary">
-          Continue on WhatsApp
+        <a href={`mailto:${INQUIRY_EMAIL}`} className="btn btn-primary">
+          {t("Email us directly")}
         </a>
       </div>
     );
@@ -159,13 +159,13 @@ export function ContactForm({
         aria-hidden="true"
       />
       <div className="form-grid">
-        <Field label="Full name" name="name" required placeholder="Your full name" />
+        <Field label={t("Full name")} name="name" required placeholder={t("Your full name")} />
         {!compact && (
-          <Field label="Company name" name="company" placeholder="Company or organization" />
+          <Field label={t("Company name")} name="company" placeholder={t("Company or organization")} />
         )}
         {!compact && (
           <Field
-            label="Email address"
+            label={t("Email address")}
             name="email"
             type="email"
             required
@@ -173,77 +173,79 @@ export function ContactForm({
           />
         )}
         {!compact && (
-          <Field label="WhatsApp / phone" name="phone" required placeholder="+00 000 000 0000" />
+          <Field label={t("Phone number")} name="phone" required placeholder="+00 000 000 0000" />
         )}
-        <Field label="Inquiry type" name="type" required>
+        <Field label={t("Inquiry type")} name="type" required>
           <select name="type" required defaultValue="">
             <option value="" disabled>
-              Select inquiry type
+              {t("Select inquiry type")}
             </option>
-            <option>Import</option>
-            <option>Export</option>
-            <option>General Trade</option>
-            <option>Product Sourcing</option>
-            <option>Other</option>
+            <option value="Indent">{t("Indent")}</option>
+            <option value="Import">{t("Import")}</option>
+            <option value="Export">{t("Export")}</option>
+            <option value="General Trade">{t("General Trade")}</option>
+            <option value="Product Sourcing">{t("Product Sourcing")}</option>
+            <option value="Other">{t("Other")}</option>
           </select>
         </Field>
         <Field
-          label="Product / commodity"
+          label={t("Product / commodity")}
           name="product"
           required
-          placeholder="What are you looking for?"
+          placeholder={t("What are you looking for?")}
         />
-        <Field label="Required quantity" name="quantity" required placeholder="e.g. 20" />
-        <Field label="Unit" name="unit" required>
+        <Field label={t("Required quantity")} name="quantity" required placeholder={t("e.g. 20")} />
+        <Field label={t("Unit")} name="unit" required>
           <select name="unit" required defaultValue="">
             <option value="" disabled>
-              Select unit
+              {t("Select unit")}
             </option>
-            <option>KG</option>
-            <option>Ton</option>
-            <option>Pieces</option>
-            <option>Containers</option>
-            <option>Other</option>
+            <option value="KG">{t("KG")}</option>
+            <option value="Ton">{t("Ton")}</option>
+            <option value="Pieces">{t("Pieces")}</option>
+            <option value="Containers">{t("Containers")}</option>
+            <option value="Other">{t("Other")}</option>
           </select>
         </Field>
-        {!compact && <Field label="Country of origin" name="origin" placeholder="Origin country" />}
+        {!compact && <Field label={t("Country of origin")} name="origin" placeholder={t("Origin country")} />}
         <Field
-          label={compact ? "Country / destination" : "Destination country"}
+          label={compact ? t("Country / destination") : t("Destination country")}
           name="destination"
           required
-          placeholder="Destination market"
+          placeholder={t("Destination market")}
         />
       </div>
-      <Field label="Additional requirements" name="message" required>
+      <Field label={t("Additional requirements")} name="message" required>
         <textarea
           name="message"
           rows={compact ? 3 : 5}
           required
-          placeholder="Tell us about specifications, timing, and any other requirements."
+          placeholder={t("Tell us about specifications, timing, and any other requirements.")}
         />
       </Field>
       {status === "error" && (
         <p className="form-error">
-          {error} <a href={fallbackHref}>Email us directly</a>
+          {t(error)} <a href={fallbackHref}>{t("Email us directly")}</a>
         </p>
       )}
       <button className="btn btn-primary btn-large" type="submit" disabled={status === "sending"}>
         {status === "sending" ? (
-          "Sending…"
+          t("Sending...")
         ) : (
           <>
-            Submit inquiry <Icon name="arrow" size={18} />
+            {t("Submit inquiry")} <Icon name="arrow" size={18} />
           </>
         )}
       </button>
       <p className="form-note">
-        By submitting, you agree to be contacted about this business inquiry.
+        {t("By submitting, you agree to be contacted about this business inquiry.")}
       </p>
     </form>
   );
 }
 
 export function InquiryModal() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (sessionStorage.getItem("trade-inquiry-seen")) return;
@@ -266,20 +268,19 @@ export function InquiryModal() {
       onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
     >
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button className="modal-close" onClick={() => setOpen(false)} aria-label="Close inquiry">
+        <button className="modal-close" onClick={() => setOpen(false)} aria-label={t("Close inquiry")}>
           <Icon name="close" />
         </button>
         <div className="modal-heading">
-          <span className="eyebrow">Trade inquiry</span>
-          <h2 id="modal-title">Looking for import or export solutions?</h2>
+          <span className="eyebrow">{t("Trade inquiry")}</span>
+          <h2 id="modal-title">{t("Looking for import or export solutions?")}</h2>
           <p>
-            Tell us what you’re looking for and our team will help you explore the right trade
-            opportunities.
+            {t("Tell us what you’re looking for and our team will help you explore the right trade opportunities.")}
           </p>
         </div>
         <ContactForm compact />
-        <a href={waUrl()} target="_blank" rel="noreferrer" className="modal-wa">
-          <Icon name="phone" size={18} /> Prefer a quick conversation? Chat on WhatsApp
+        <a href={`mailto:${INQUIRY_EMAIL}`} className="modal-wa">
+          <Icon name="mail" size={18} /> {t("Prefer email? Contact us at")} {INQUIRY_EMAIL}
         </a>
       </div>
     </div>

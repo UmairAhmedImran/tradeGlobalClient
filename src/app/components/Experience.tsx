@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
+import { site } from "../site";
+import { useI18n } from "../i18n";
 
 export function ScrollExperience() {
   const [progress, setProgress] = useState(0);
@@ -43,6 +45,7 @@ export function ScrollExperience() {
 }
 
 export function BrandLoader() {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(() => document.readyState !== "complete");
   useEffect(() => {
     if (!loading) return;
@@ -52,10 +55,8 @@ export function BrandLoader() {
   }, [loading]);
   if (!loading) return null;
   return (
-    <div className="brand-loader" aria-label="Loading website">
-      <img src="/images/ts-logo-mark.png" alt="" />
-      <strong>GLOBAL TRADE</strong>
-      <span>INDENTING&nbsp;&nbsp;|&nbsp;&nbsp;EXPORT&nbsp;&nbsp;|&nbsp;&nbsp;IMPORT</span>
+    <div className="brand-loader" aria-label={t("Loading website")}>
+      <img src="/images/ts-logo.png" alt={`${site.name} — ${site.tagline}`} />
       <i />
     </div>
   );

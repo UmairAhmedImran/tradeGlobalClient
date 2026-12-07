@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Icon } from "./Icon";
-import { products, services, waUrl } from "../site";
+import { products, services, site } from "../site";
+import { useI18n } from "../i18n";
 
 export function SectionHead({
   eyebrow,
@@ -35,6 +36,7 @@ export function PageHero({
   title: string;
   text: string;
 }) {
+  const { t } = useI18n();
   return (
     <section className="page-hero">
       <div className="page-hero-lines" />
@@ -45,7 +47,7 @@ export function PageHero({
           <p>{text}</p>
         </div>
         <div className="breadcrumb">
-          <Link to="/">Home</Link>
+          <Link to="/">{t("Home")}</Link>
           <span>/</span>
           <strong>{eyebrow}</strong>
         </div>
@@ -55,6 +57,7 @@ export function PageHero({
 }
 
 export function ServiceGrid() {
+  const { t } = useI18n();
   return (
     <div className="service-grid">
       {services.map((s, i) => (
@@ -63,10 +66,10 @@ export function ServiceGrid() {
           <div className="icon-box">
             <Icon name={s.icon} />
           </div>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+          <h3>{t(s.title)}</h3>
+          <p>{t(s.text)}</p>
           <Link to="/services">
-            Learn more <Icon name="arrow" size={16} />
+            {t("Learn more")} <Icon name="arrow" size={16} />
           </Link>
         </article>
       ))}
@@ -75,6 +78,7 @@ export function ServiceGrid() {
 }
 
 export function ProductGrid({ limit }: { limit?: number }) {
+  const { t } = useI18n();
   return (
     <div className="product-grid">
       {products.slice(0, limit).map((p, i) => (
@@ -85,10 +89,10 @@ export function ProductGrid({ limit }: { limit?: number }) {
           <img src={p.image} alt="" />
           <div className="product-shade" />
           <div className="product-copy">
-            <span>{p.tag}</span>
-            <h3>{p.title}</h3>
+            <span>{t(p.tag)}</span>
+            <h3>{t(p.title)}</h3>
             <Link to="/contact">
-              View details <Icon name="arrow" size={16} />
+              {t("View details")} <Icon name="arrow" size={16} />
             </Link>
           </div>
         </article>
@@ -98,23 +102,25 @@ export function ProductGrid({ limit }: { limit?: number }) {
 }
 
 export function CTA() {
+  const { t } = useI18n();
   return (
     <section className="cta-section">
       <div className="container cta-inner">
         <div>
-          <span className="eyebrow">Partner with us</span>
-          <h2>Building commercial relationships across borders.</h2>
+          <span className="eyebrow">{t("Partner with us")}</span>
+          <h2>{t("Building commercial relationships across borders.")}</h2>
           <p>
-            Seeking international representation, new export markets, procurement opportunities or
-            cross-border partnerships? We welcome your inquiry.
+            {t(
+              "Seeking international representation, new export markets, procurement opportunities or cross-border partnerships? We welcome your inquiry.",
+            )}
           </p>
         </div>
         <div className="cta-actions">
-          <a className="btn btn-light btn-large" href={waUrl()} target="_blank" rel="noreferrer">
-            <Icon name="phone" size={19} /> Submit a sourcing inquiry
+          <a className="btn btn-light btn-large" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={19} /> {t("Submit a sourcing inquiry")}
           </a>
           <Link className="btn btn-outline-light btn-large" to="/contact">
-            Become a business partner <Icon name="arrow" size={18} />
+            {t("Become a business partner")} <Icon name="arrow" size={18} />
           </Link>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { CTA, ProductGrid, SectionHead, ServiceGrid } from "../components/Sections";
 import { Icon } from "../components/Icon";
-import { OfficeLocation } from "../components/OfficeLocation";
+import { useI18n } from "../i18n";
 
 const stats = [
   ["01", "International indenting"],
@@ -33,6 +33,7 @@ const benefits = [
 ];
 
 export default function Home() {
+  const { t } = useI18n();
   return (
     <>
       <section className="home-hero">
@@ -46,44 +47,43 @@ export default function Home() {
         <div className="hero-route route-b" />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow eyebrow--light">Indenting · Export · Import</span>
+            <span className="eyebrow eyebrow--light">{t("Indenting · Export · Import")}</span>
             <h1>
-              Your gateway to <em>global trade.</em>
+              {t("Your gateway to")} <em>{t("global trade.")}</em>
             </h1>
             <p>
-              TS Global Trade connects manufacturers, suppliers, distributors and institutional
-              buyers across domestic and international markets.
+              {t("TS Global Trade connects manufacturers, suppliers, distributors and institutional buyers across domestic and international markets.")}
             </p>
             <div className="hero-actions">
               <Link className="btn btn-light btn-large" to="/services">
-                Explore our business <Icon name="arrow" size={18} />
+                {t("Explore our business")} <Icon name="arrow" size={18} />
               </Link>
               <Link className="btn btn-glass btn-large" to="/contact">
-                Request a quote
+                {t("Request a quote")}
               </Link>
             </div>
           </div>
           <div className="hero-note">
-            <span>Karachi · Pakistan</span>
-            <strong>Connecting markets</strong>
-            <small>Facilitating trade · Creating opportunities</small>
+            <span>{t("Worldwide · Trade")}</span>
+            <strong>{t("Connecting markets")}</strong>
+            <small>{t("Facilitating trade · Creating opportunities")}</small>
           </div>
         </div>
         <a className="scroll-cue" href="#trust">
-          <span /> Discover our capabilities
+          <span /> {t("Discover our capabilities")}
         </a>
       </section>
 
       <section className="trust-strip" id="trust">
         <div className="container stats-grid">
           <div className="stats-intro">
-            <span>Cross-border commerce</span>
-            <p>Our principal business divisions</p>
+            <span>{t("Cross-border commerce")}</span>
+            <p>{t("Our principal business divisions")}</p>
           </div>
           {stats.map(([n, l]) => (
             <div className="stat" key={l}>
               <strong>{n}</strong>
-              <span>{l}</span>
+              <span>{t(l)}</span>
             </div>
           ))}
         </div>
@@ -99,36 +99,34 @@ export default function Home() {
             <div className="image-label">
               <Icon name="globe" />
               <span>
-                <small>Our focus</small>Markets in motion
+                <small>{t("Our focus")}</small>{t("Markets in motion")}
               </span>
             </div>
           </div>
           <div className="split-copy">
             <SectionHead
-              eyebrow="Who we are"
-              title="Bridging businesses across borders."
-              text="TS Global Trade is an international indenting, general trading and cross-border sourcing enterprise headquartered in Karachi, Pakistan. Through commercial intelligence and structured coordination, we bridge global supply and regional demand."
+              eyebrow={t("Who we are")}
+              title={t("Bridging businesses across borders.")}
+              text={t("TS Global Trade is an international indenting, general trading and cross-border sourcing enterprise. Through commercial intelligence and structured coordination, we bridge global supply and regional demand.")}
             />
             <div className="mission-row">
               <div>
                 <span>01</span>
-                <h3>Our mission</h3>
+                <h3>{t("Our mission")}</h3>
                 <p>
-                  Facilitate international commerce through strategic sourcing, representation and
-                  transparent business practices.
+                  {t("Facilitate international commerce through strategic sourcing, representation and transparent business practices.")}
                 </p>
               </div>
               <div>
                 <span>02</span>
-                <h3>Our vision</h3>
+                <h3>{t("Our vision")}</h3>
                 <p>
-                  Become a trusted international trade intermediary strengthening sustainable
-                  economic relationships.
+                  {t("Become a trusted international trade intermediary strengthening sustainable economic relationships.")}
                 </p>
               </div>
             </div>
             <Link className="text-link" to="/about">
-              Learn about our approach <Icon name="arrow" size={17} />
+              {t("Learn about our approach")} <Icon name="arrow" size={17} />
             </Link>
           </div>
         </div>
@@ -137,9 +135,9 @@ export default function Home() {
       <section className="section section--soft">
         <div className="container">
           <SectionHead
-            eyebrow="What we do"
-            title="Commercial capability across the trade journey."
-            text="International indenting is at the core of our business, complemented by export, import and diversified general trading."
+            eyebrow={t("What we do")}
+            title={t("Commercial capability across the trade journey.")}
+            text={t("International indenting is at the core of our business, complemented by export, import and diversified general trading.")}
           />
           <ServiceGrid />
         </div>
@@ -149,12 +147,12 @@ export default function Home() {
         <div className="container">
           <div className="head-row">
             <SectionHead
-              eyebrow="What we trade"
-              title="Diversified trade across industries."
-              text="Our approach is driven by market demand, supplier capabilities, commercial feasibility and evolving industry requirements."
+              eyebrow={t("What we trade")}
+              title={t("Diversified trade across industries.")}
+              text={t("Our approach is driven by market demand, supplier capabilities, commercial feasibility and evolving industry requirements.")}
             />
             <Link className="text-link" to="/products">
-              Explore all categories <Icon name="arrow" size={17} />
+              {t("Explore all categories")} <Icon name="arrow" size={17} />
             </Link>
           </div>
           <ProductGrid limit={3} />
@@ -165,9 +163,9 @@ export default function Home() {
         <div className="container why-grid">
           <SectionHead
             light
-            eyebrow="Why TS Global Trade"
-            title="A global perspective on commercial opportunity."
-            text="A commercially focused approach with particular emphasis on Pakistan, OIC member states and wider international markets."
+            eyebrow={t("Why TS Global Trade")}
+            title={t("A global perspective on commercial opportunity.")}
+            text={t("A commercially focused approach with an international outlook across wider global markets.")}
           />
           <div className="benefit-grid">
             {benefits.map(([icon, title, text]) => (
@@ -187,9 +185,9 @@ export default function Home() {
         <div className="container">
           <SectionHead
             center
-            eyebrow="How it works"
-            title="From inquiry to opportunity."
-            text="A straightforward, transparent process designed for business."
+            eyebrow={t("How it works")}
+            title={t("From inquiry to opportunity.")}
+            text={t("A straightforward, transparent process designed for business.")}
           />
           <div className="process-line">
             {[
@@ -200,37 +198,22 @@ export default function Home() {
             ].map((x, i) => (
               <div key={x}>
                 <span>0{i + 1}</span>
-                <h3>{x}</h3>
+                <h3>{t(x)}</h3>
                 <p>
-                  {
+                  {t(
                     [
                       "Share the product, quantity, and destination.",
                       "We clarify specifications and priorities.",
                       "Review the proposed commercial path.",
                       "Move forward with aligned expectations.",
-                    ][i]
-                  }
+                    ][i],
+                  )}
                 </p>
               </div>
             ))}
           </div>
         </div>
       </section>
-
-      <section className="section testimonial-section">
-        <div className="container testimonial">
-          <Icon name="quote" size={42} />
-          <blockquote>
-            “Your future client testimonial can appear here once an approved, verified statement is
-            available.”
-          </blockquote>
-          <div>
-            <strong>Testimonial placeholder</strong>
-            <span>Client name · Company · Market</span>
-          </div>
-        </div>
-      </section>
-      <OfficeLocation compact />
       <CTA />
     </>
   );

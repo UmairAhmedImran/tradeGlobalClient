@@ -1752,6 +1752,18 @@
 }
 
 /* TS Global Trade brand extensions */
+.brand-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  transition: height var(--ease);
+}
+.header--scrolled .brand-logo {
+  height: 48px;
+}
+.footer .brand-logo {
+  height: 66px;
+}
 .brand-mark {
   width: 43px;
   height: 45px;
@@ -2055,8 +2067,8 @@
   animation: fade 0.25s ease;
 }
 .brand-loader img {
-  width: 78px;
-  height: 82px;
+  width: min(290px, 72vw);
+  height: auto;
   object-fit: contain;
 }
 .brand-loader strong {
@@ -2111,6 +2123,15 @@
   }
 }
 @media (max-width: 560px) {
+  .brand-logo {
+    height: 42px;
+  }
+  .header--scrolled .brand-logo {
+    height: 38px;
+  }
+  .footer .brand-logo {
+    height: 54px;
+  }
   .brand-mark {
     width: 37px;
     height: 39px;
@@ -2149,5 +2170,44 @@
   .brand-loader i::after {
     animation: none;
     transform: none;
+  }
+}
+
+/* Language picker */
+.lang-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 42px;
+}
+.lang-picker select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  padding-right: 4px;
+  min-width: 78px;
+}
+.lang-picker svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .nav-actions .lang-picker {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .nav-actions .lang-picker select {
+    flex: 1;
   }
 }
