@@ -13,7 +13,7 @@ export const site = {
 // 3) Basin: set endpoint to your Basin endpoint URL and leave accessKey empty.
 export const formConfig = {
   endpoint: "https://api.web3forms.com/submit",
-  accessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  accessKey: "bd155b45-641a-4d53-b1bb-1369802cb949",
 };
 
 export const services = [
