@@ -95,8 +95,9 @@ function useInquiryForm() {
       _honey: getField(data, "_honey"),
     };
 
-    if (formConfig.accessKey && formConfig.accessKey !== "bd155b45-641a-4d53-b1bb-1369802cb949") {
-      payload.access_key = formConfig.accessKey;
+    const accessKey = (formConfig.accessKey || "").trim();
+    if (accessKey) {
+      payload.access_key = accessKey;
     }
 
     for (const [label, value] of fields) payload[label] = value;
