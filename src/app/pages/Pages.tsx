@@ -387,6 +387,15 @@ export function Contact() {
                   <strong>{site.email}</strong>
                 </div>
               </a>
+              <a href={site.linkedin} target="_blank" rel="noreferrer">
+                <span>
+                  <Icon name="link" />
+                </span>
+                <div>
+                  <small>LinkedIn</small>
+                  <strong>TS Global Trade</strong>
+                </div>
+              </a>
             </div>
             <div className="response-note">
               <span>{t("Commercial process")}</span>

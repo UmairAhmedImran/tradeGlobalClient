@@ -125,6 +125,7 @@ function Footer() {
         <div>
           <h3>{t("Contact")}</h3>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
     </footer>

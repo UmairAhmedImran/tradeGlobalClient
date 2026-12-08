@@ -5,6 +5,7 @@ export const site = {
   tagline: "YOUR GATEWAY TO GLOBAL TRADE",
   motto: "Connecting Markets. Facilitating Trade. Creating Opportunities.",
   email: "info@tsglobaltrade.com",
+  linkedin: "https://www.linkedin.com/in/ts-global-trade/",
 };
 
 // Contact form delivery (choose one):
