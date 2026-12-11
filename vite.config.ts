@@ -16,6 +16,18 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
+      cssTarget: ["chrome87", "edge88", "firefox78", "safari13.1", "ios13.1"],
+    },
+    css: {
+      lightningcss: {
+        targets: {
+          chrome: 87 << 16,
+          edge: 88 << 16,
+          firefox: 78 << 16,
+          safari: (13 << 16) | (1 << 8),
+          ios_saf: (13 << 16) | (1 << 8),
+        },
+      },
     },
     plugins: [
       react(),
